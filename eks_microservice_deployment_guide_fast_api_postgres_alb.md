@@ -267,7 +267,34 @@ curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
 
 ---
 
-# 📌 10. Install AWS Load Balancer Controller
+# 📌 10. IAM Setup for AWS Load Balancer Controller
+
+## Download IAM Policy
+```bash
+curl -O https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/main/docs/install/iam_policy.json
+```
+
+## Create IAM Policy
+```bash
+aws iam create-policy \
+  --policy-name AWSLoadBalancerControllerIAMPolicy \
+  --policy-document file://iam_policy.json
+```
+
+## Create IAM Service Account (IRSA)
+```bash
+eksctl create iamserviceaccount \
+  --cluster microservices-cluster \
+  --namespace kube-system \
+  --name aws-load-balancer-controller \
+  --attach-policy-arn arn:aws:iam::<YOUR_ACCOUNT_ID>:policy/AWSLoadBalancerControllerIAMPolicy \
+  --region ap-south-1 \
+  --approve
+```
+
+---
+
+# 📌 11. Install AWS Load Balancer Controller
 
 ## Add repo
 ```bash
@@ -288,7 +315,7 @@ helm install aws-load-balancer-controller eks/aws-load-balancer-controller \
 
 ---
 
-# 📌 11. Ingress (ALB)
+# 📌 12. Ingress (ALB)
 
 ## ingress.yaml
 ```yaml
