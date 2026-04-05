@@ -21,6 +21,10 @@ eksctl create cluster \
   --managed
 ```
 
+```bash
+aws eks update-kubeconfig --name <cluster-name> --region <aws-region>
+```
+
 ---
 
 # 📌 2. Enable OIDC (Required for IAM Roles)
